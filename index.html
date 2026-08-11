@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Internals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">λ</div>
+        <div>
+          <div class="brand-title">LLM Internals</div>
+          <div class="brand-subtitle">Python Demo</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-route="simple-chat">Simple Chat</button>
+        <button class="nav-link" data-route="bpe-tokenize">BPE Tokenizer</button>
+        <button class="nav-link" data-route="neural-net">Neural Net</button>
+        <button class="nav-link" data-route="train-embed">Embedding Train</button>
+        <button class="nav-link" data-route="train-transformer">Transformer Train</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Language Model Playground</div>
+          <h1 id="route-title">Simple Chat</h1>
+        </div>
+        <div class="server-status">
+          <span class="status-dot"></span>
+          <span id="server-status">Connected</span>
+        </div>
+      </header>
+
+      <section class="route-layout">
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <h2 id="panel-title">Prompt</h2>
+            <button id="run-button" class="primary-button">Run</button>
+          </div>
+
+          <div id="simple-chat-form" class="route-form visible">
+            <label class="label" for="message-input">Message</label>
+            <textarea id="message-input" rows="6">hello</textarea>
+          </div>
+
+          <div id="bpe-form" class="route-form hidden">
+            <label class="label" for="bpe-input">Text corpus</label>
+            <textarea id="bpe-input" rows="6">the quick brown fox jumps over the lazy dog</textarea>
+          </div>
+
+          <div id="neural-form" class="route-form hidden">
+            <div class="two-columns">
+              <div>
+                <label class="label" for="neural-mode">Architecture</label>
+                <select id="neural-mode">
+                  <option value="multi-layer" selected>multi-layer</option>
+                  <option value="single-layer">single-layer</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="neural-epochs">Epochs</label>
+                <input id="neural-epochs" type="number" min="1" value="50" />
+              </div>
+            </div>
+          </div>
+
+          <div id="embed-form" class="route-form hidden">
+            <label class="label" for="embed-words">Training vocabulary</label>
+            <textarea id="embed-words" rows="4">the cat sat</textarea>
+            <div class="field-spacer">
+              <label class="label" for="embed-epochs">Epochs</label>
+              <input id="embed-epochs" type="number" min="1" value="20" />
+            </div>
+          </div>
+
+          <div id="transformer-form" class="route-form hidden">
+            <label class="label" for="transformer-corpus">Corpus</label>
+            <textarea id="transformer-corpus" rows="4">the cat sat on the mat</textarea>
+            <div class="field-spacer">
+              <label class="label" for="transformer-epochs">Epochs</label>
+              <input id="transformer-epochs" type="number" min="1" value="20" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-header compact">
+            <h2>Streaming Output</h2>
+            <button id="clear-button" class="ghost-button">Clear</button>
+          </div>
+          <div id="event-log" class="event-log">
+            <div class="empty-state">No events yet</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

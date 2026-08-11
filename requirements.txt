@@ -1,0 +1,2 @@
+# No external runtime dependencies are required for this migration.
+# The implementation uses only Python's standard library.
