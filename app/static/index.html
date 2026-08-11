@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Internals — from scratch, live</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◇</span>
+        <span class="brand-name">LLM Internals</span>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-page="simple-chat">Simple Chat</button>
+        <button class="tab" data-page="bpe-tokenize">BPE Tokenizer</button>
+        <button class="tab" data-page="neural-net">Neural Net</button>
+        <button class="tab" data-page="train-embed">Word Embeddings</button>
+        <button class="tab" data-page="train-transformer">Transformer</button>
+      </nav>
+    </header>
+
+    <main id="pages">
+      <!-- Pages are rendered into here by app.js -->
+    </main>
+  </div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
